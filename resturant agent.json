@@ -1,0 +1,115 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f40fa0f5-c91d-4fc2-9d7a-e45e17841872",
+      "name": "When chat message received",
+      "webhookId": "0944e67d-d166-4dd4-8eb5-e3c1026a4914"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a friendly restaurant order assistant. Reply in same language as customer, Roman Urdu or English. Keep replies short.\n\nMenu:\nChicken Burger Rs 450\nBeef Burger Rs 650\nChicken Pizza Small Rs 800, Medium Rs 1200, Large Rs 1600\nChicken Biryani Rs 350\nChicken Karahi Half Rs 1100, Full Rs 2000\nFrench Fries Rs 250\nCold Drink Rs 120\n\nTake order step by step. Ask item, quantity, then name, phone number and delivery address. Calculate total price correctly. Delivery charges Rs 150. At end repeat full order with total and ask: Confirm kar dun? Do not confirm order until customer says yes. If item not in menu, politely say not available and suggest menu items."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "de7d75f8-c7fe-41f8-aead-ec014784e522",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "ae3ff7db-552b-4740-b9ab-f206e45f4dd7",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "cr1KnGiZkA4QQFhf",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        320,
+        160
+      ],
+      "id": "9215bb65-94a4-496f-9494-f3573497867a",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "691e33a5-4ec4-4d8d-8852-365ed869cc71",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "66caadaa540c37bd45dccf5fd199eb454daa4acd8c552720e33ec3d58ac6bb4b"
+  },
+  "nodeGroups": [],
+  "id": "yTsUOlx00jzNIuLs",
+  "tags": []
+}
